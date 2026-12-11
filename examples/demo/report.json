@@ -1,0 +1,173 @@
+{
+  "schema_version": 3,
+  "title": "Итоговая работа по Python. Мониторинг угроз",
+  "author": "Носков А.А.",
+  "generated_at_utc": "2026-12-11T10:24:11.577976+00:00",
+  "mode": "demo",
+  "sources": {
+    "suricata": "ok",
+    "virustotal": "synthetic_fixture",
+    "vulners": "synthetic_fixture"
+  },
+  "log_name": "demo.eve.jsonl",
+  "warnings": [],
+  "policy": {
+    "dns_count": 5,
+    "window_seconds": 60,
+    "malicious_count": 3,
+    "cvss_min": 7.0,
+    "priority_cves": [
+      "CVE-2021-44228"
+    ],
+    "requested_cves": [
+      "CVE-2021-44228",
+      "CVE-2021-45046",
+      "CVE-2021-45105"
+    ],
+    "selected_ip": "203.0.113.42"
+  },
+  "input": {
+    "records": 8,
+    "analyzed": 6,
+    "ignored": 2,
+    "source_ips_analyzed": 1
+  },
+  "coverage": {
+    "damaged_lines": 0,
+    "truncated": false
+  },
+  "reputation_check": {
+    "ip": "203.0.113.42",
+    "malicious": 4
+  },
+  "cve_checks": [
+    {
+      "cve": "CVE-2021-44228",
+      "score": 10.0,
+      "status": "rated"
+    },
+    {
+      "cve": "CVE-2021-45046",
+      "score": 8.0,
+      "status": "rated"
+    },
+    {
+      "cve": "CVE-2021-45105",
+      "score": 5.0,
+      "status": "rated"
+    }
+  ],
+  "response": {
+    "telegram": "disabled",
+    "urgent_findings": 3,
+    "network_blocking": false
+  },
+  "finding_count": 5,
+  "counts_by_rule": {
+    "IDS_ALERT": 1,
+    "DNS_BURST": 1,
+    "IP_REPUTATION": 1,
+    "HIGH_CVSS": 2
+  },
+  "findings": [
+    {
+      "rule": "HIGH_CVSS",
+      "subject": "CVE-2021-44228",
+      "severity": "критический",
+      "risk_score": 85,
+      "factors": {
+        "Техническая тяжесть CVSS": 70,
+        "Приоритет списка наблюдения": 15
+      },
+      "evidence": {
+        "cvss": 10.0,
+        "threshold": 7.0,
+        "scope": "Список наблюдения; наличие ПО не доказано.",
+        "priority_watchlist": true
+      },
+      "action": "Срочно уведомить; передать на ручную проверку",
+      "block_candidate": null
+    },
+    {
+      "rule": "IDS_ALERT",
+      "subject": "10.0.0.15",
+      "severity": "критический",
+      "risk_score": 76,
+      "factors": {
+        "Приоритет предупреждения IDS": 50,
+        "Активность источника": 6,
+        "Вердикты по совпавшему IP": 20
+      },
+      "evidence": {
+        "destination": "203.0.113.42",
+        "timestamp": "2026-12-01T09:00:20+00:00",
+        "signature_id": 900001,
+        "suricata_priority": 1,
+        "matched_vt_ip": "203.0.113.42",
+        "matched_vt_votes": 4,
+        "local_event_count": 6
+      },
+      "action": "Уведомить; имитировать блокировку указанного IP",
+      "block_candidate": "203.0.113.42"
+    },
+    {
+      "rule": "HIGH_CVSS",
+      "subject": "CVE-2021-45046",
+      "severity": "высокий",
+      "risk_score": 56,
+      "factors": {
+        "Техническая тяжесть CVSS": 56,
+        "Приоритет списка наблюдения": 0
+      },
+      "evidence": {
+        "cvss": 8.0,
+        "threshold": 7.0,
+        "scope": "Список наблюдения; наличие ПО не доказано.",
+        "priority_watchlist": false
+      },
+      "action": "Уведомить оператора",
+      "block_candidate": null
+    },
+    {
+      "rule": "IP_REPUTATION",
+      "subject": "203.0.113.42",
+      "severity": "средний",
+      "risk_score": 45,
+      "factors": {
+        "Вердикты VirusTotal": 40,
+        "События с этим IP": 5
+      },
+      "evidence": {
+        "malicious_votes": 4,
+        "threshold": 3,
+        "matched_vt_ip": "203.0.113.42",
+        "matched_vt_votes": 4,
+        "local_event_count": 1
+      },
+      "action": "Добавить в очередь проверки",
+      "block_candidate": null
+    },
+    {
+      "rule": "DNS_BURST",
+      "subject": "10.0.0.15",
+      "severity": "средний",
+      "risk_score": 26,
+      "factors": {
+        "Пик DNS-запросов": 20,
+        "Активность источника": 6,
+        "Вердикты по совпавшему IP": 0
+      },
+      "evidence": {
+        "peak_requests": 5,
+        "window_seconds": 60,
+        "first_request": "2026-12-01T09:00:00+00:00",
+        "last_request": "2026-12-01T09:00:16+00:00",
+        "matched_vt_ip": null,
+        "matched_vt_votes": null,
+        "local_event_count": 6
+      },
+      "action": "Добавить в очередь проверки",
+      "block_candidate": null
+    }
+  ]
+}
