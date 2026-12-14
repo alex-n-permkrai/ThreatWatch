@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "thresholds": [25, 50, 75],
+  "ids_first": 50,
+  "ids_other": 30,
+  "activity_cap": 15,
+  "match_weight": 5,
+  "match_cap": 35,
+  "dns_weight": 4,
+  "dns_cap": 60,
+  "vt_weight": 10,
+  "vt_cap": 70,
+  "contact_weight": 5,
+  "contact_cap": 30,
+  "cvss_weight": 7,
+  "watch_bonus": 15
+}

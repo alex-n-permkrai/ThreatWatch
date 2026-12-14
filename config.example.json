@@ -1,0 +1,17 @@
+{
+  "log": "data/demo.eve.jsonl",
+  "output": "reports",
+  "demo_ip": "203.0.113.42",
+  "dns_count": 5,
+  "window_seconds": 60,
+  "malicious_count": 3,
+  "cvss_min": 7.0,
+  "cves": [
+    "CVE-2021-44228",
+    "CVE-2021-45046",
+    "CVE-2021-45105"
+  ],
+  "priority_cves": [
+    "CVE-2021-44228"
+  ]
+}

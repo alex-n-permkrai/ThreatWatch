@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 4
+    },
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "demo",
+        "live"
+      ]
+    },
+    "log_name": {
+      "type": "string"
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "suricata": {
+          "enum": [
+            "ok",
+            "partial",
+            "unavailable"
+          ]
+        },
+        "virustotal": {
+          "enum": [
+            "live_api",
+            "cache",
+            "synthetic_fixture",
+            "unavailable",
+            "not_checked"
+          ]
+        },
+        "vulners": {
+          "enum": [
+            "live_api",
+            "cache",
+            "synthetic_fixture",
+            "unavailable",
+            "not_checked"
+          ]
+        }
+      },
+      "required": [
+        "suricata",
+        "virustotal",
+        "vulners"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "analyzed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ignored": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_ips_analyzed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "records",
+        "analyzed",
+        "ignored",
+        "source_ips_analyzed"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "damaged_lines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "damaged_lines",
+        "truncated"
+      ],
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "dns_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "window_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "malicious_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cvss_min": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "priority_cves": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requested_cves": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "selected_ip": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dns_count",
+        "window_seconds",
+        "malicious_count",
+        "cvss_min",
+        "priority_cves",
+        "requested_cves",
+        "selected_ip"
+      ],
+      "additionalProperties": false
+    },
+    "reputation_check": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ip": {
+              "type": "string"
+            },
+            "malicious": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "ip",
+            "malicious"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "cve_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cve": {
+            "type": "string"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "rated",
+              "no_score",
+              "not_returned"
+            ]
+          }
+        },
+        "required": [
+          "cve",
+          "score",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "telegram": {
+          "enum": [
+            "disabled",
+            "not_needed",
+            "sent",
+            "failed"
+          ]
+        },
+        "urgent_findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "network_blocking": {
+          "const": false
+        }
+      },
+      "required": [
+        "telegram",
+        "urgent_findings",
+        "network_blocking"
+      ],
+      "additionalProperties": false
+    },
+    "finding_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "counts_by_rule": {
+      "type": "object",
+      "properties": {
+        "IDS_ALERT": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "DNS_BURST": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "IP_REPUTATION": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "HIGH_CVSS": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "IDS_ALERT",
+        "DNS_BURST",
+        "IP_REPUTATION",
+        "HIGH_CVSS"
+      ],
+      "additionalProperties": false
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "enum": [
+              "IDS_ALERT",
+              "DNS_BURST",
+              "IP_REPUTATION",
+              "HIGH_CVSS"
+            ]
+          },
+          "subject": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "низкий",
+              "средний",
+              "высокий",
+              "критический"
+            ]
+          },
+          "risk_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "factors": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "action": {
+            "type": "string"
+          },
+          "block_candidate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "rule",
+          "subject",
+          "severity",
+          "risk_score",
+          "factors",
+          "evidence",
+          "action",
+          "block_candidate"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "metrics": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "inserted": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "duplicates": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "too_old": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "snapshot_events": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "new_urgent": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "inserted",
+            "duplicates",
+            "too_old",
+            "snapshot_events",
+            "new_urgent"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "scoring_policy": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "title",
+    "author",
+    "generated_at_utc",
+    "mode",
+    "log_name",
+    "warnings",
+    "sources",
+    "input",
+    "coverage",
+    "policy",
+    "reputation_check",
+    "cve_checks",
+    "response",
+    "finding_count",
+    "counts_by_rule",
+    "findings",
+    "metrics",
+    "scoring_policy"
+  ],
+  "additionalProperties": false
+}

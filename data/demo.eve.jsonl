@@ -1,0 +1,8 @@
+{"timestamp":"2026-12-01T09:00:00+00:00","event_type":"dns","src_ip":"10.0.0.15","dest_ip":"1.1.1.1","dns":{"type":"query","rrname":"portal.example"}}
+{"timestamp":"2026-12-01T09:00:04+00:00","event_type":"dns","src_ip":"10.0.0.15","dest_ip":"1.1.1.1","dns":{"type":"query","rrname":"portal.example"}}
+{"timestamp":"2026-12-01T09:00:08+00:00","event_type":"dns","src_ip":"10.0.0.15","dest_ip":"1.1.1.1","dns":{"type":"query","rrname":"portal.example"}}
+{"timestamp":"2026-12-01T09:00:12+00:00","event_type":"dns","src_ip":"10.0.0.15","dest_ip":"1.1.1.1","dns":{"type":"query","rrname":"portal.example"}}
+{"timestamp":"2026-12-01T09:00:16+00:00","event_type":"dns","src_ip":"10.0.0.15","dest_ip":"1.1.1.1","dns":{"type":"query","rrname":"portal.example"}}
+{"timestamp":"2026-12-01T09:00:20+00:00","event_type":"alert","src_ip":"10.0.0.15","dest_ip":"203.0.113.42","alert":{"severity":1,"signature_id":900001,"signature":"Учебное предупреждение"}}
+{"timestamp":"2026-12-01T09:00:21+00:00","event_type":"dns","src_ip":"1.1.1.1","dest_ip":"10.0.0.15","dns":{"type":"answer","rrname":"portal.example"}}
+{"timestamp":"2026-12-01T09:00:22+00:00","event_type":"flow","src_ip":"10.0.0.15","dest_ip":"1.1.1.1"}

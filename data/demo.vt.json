@@ -1,0 +1,14 @@
+{
+  "data": {
+    "type": "ip_address",
+    "id": "203.0.113.42",
+    "attributes": {
+      "last_analysis_stats": {
+        "malicious": 4,
+        "suspicious": 1,
+        "harmless": 65,
+        "undetected": 20
+      }
+    }
+  }
+}

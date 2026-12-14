@@ -1,0 +1,77 @@
+name: ThreatWatch
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  MPLBACKEND: Agg
+
+jobs:
+  publication:
+    name: Политика публикации
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/check_env_example.py
+      - name: Проверить индекс Git, а не только .gitignore
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import PurePosixPath
+          names = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
+          for raw in filter(None, names):
+              p = PurePosixPath(raw.decode("utf-8", "surrogateescape"))
+              if p.as_posix() == ".env.example":
+                  continue
+              if (p.name == ".env" or p.name.startswith(".env.")
+                  or p.name == "config.json"
+                  or {"reports", "private-data", ".state"}.intersection(p.parts)
+                  or (p.match("data/*.jsonl")
+                      and p.as_posix() != "data/demo.eve.jsonl")):
+                  raise SystemExit("В индексе Git найден запрещённый рабочий файл.")
+          PY
+          git ls-files --error-unmatch -- .env.example examples/demo/report.json examples/demo/chart.png examples/demo/risk.png > /dev/null
+
+  verify:
+    needs: publication
+    name: Проверки / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        run: python -m pip install uv
+
+      - name: Require committed lock and schema
+        run: git ls-files --error-unmatch uv.lock schemas/report-v4.json tests/fixtures/report-v3.json
+
+      - name: Install locked environment
+        run: uv sync --locked --extra dashboard --group dev
+
+      - name: Unit, integration, contract and property tests
+        run: uv run --no-sync python -m pytest -q
+
+      - name: Dashboard acceptance
+        run: uv run --no-sync python -m unittest -v ui_checks
+
+      - name: Verify public demo
+        run: uv run --no-sync python tools/publish_demo.py --check
+
+      - name: Audit actual installed environment
+        run: uv run --no-sync python -m pip_audit --local
