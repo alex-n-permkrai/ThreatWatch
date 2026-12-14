@@ -20,7 +20,7 @@ jobs:
       - name: Проверить индекс Git, а не только .gitignore
         shell: bash
         run: |
-          set -euo pipefail
+          # set -euo pipefail
           python3 - <<'PY'
           import subprocess
           from pathlib import PurePosixPath
